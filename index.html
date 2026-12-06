@@ -2,18 +2,279 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ohayo Mart: Cozy Konbini</title>
-<style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #3b302a; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ohayo Mart: Cozy Konbini · おはようマート</title>
+<meta name="description" content="Run your own little Japanese convenience store at the foot of the mountain. Stock the onigiri, ring up the regulars, order for tomorrow — one cozy day at a time.">
+<meta property="og:title" content="Ohayo Mart: Cozy Konbini">
+<meta property="og:description" content="Run your own little Japanese convenience store — one cozy day at a time.">
+<meta property="og:image" content="assets/hero.jpg">
+<meta name="theme-color" content="#f6ead3">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Itim&family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<h1>Ohayo Mart: Cozy Konbini</h1>
-<p>Run your own little Japanese convenience store.</p>
-<ul>
-  <li><a href="privacy">Privacy Policy</a></li>
-  <li>Contact: <a href="mailto:liw140402@gmail.com">liw140402@gmail.com</a></li>
-</ul>
+<body id="top" class="lang-en">
+
+<!-- SVG filters: rough resist-dye edge for the noren kana -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="dye" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- ───────── HERO ───────── -->
+<header class="hero" id="hero">
+  <div class="hero-media">
+    <img class="hero-bg" id="heroBg" src="assets/hero.jpg" alt="Ohayo Mart storefront on a snowy street, Mt. Fuji and cherry trees behind it">
+    <div class="hero-shade"></div>
+  </div>
+
+  <nav class="topnav">
+    <div class="navlinks">
+      <a href="#day" data-i18n="nav.day">A day</a>
+      <a href="#shelves" data-i18n="nav.goods">Goods</a>
+      <a href="#seasons" data-i18n="nav.seasons">Seasons</a>
+      <a href="#neko" data-i18n="nav.neko">Neko</a>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="vi">VI</button>
+      <button type="button" data-lang="ja">日本語</button>
+    </div>
+  </nav>
+
+  <!-- noren: indigo curtain hanging from a bamboo pole -->
+  <button class="noren" id="noren" type="button" aria-label="Ohayo Mart — ring the door chime">
+    <img class="nr-pole" src="assets/deco/noren_pole.webp" alt="" width="796" height="421">
+    <img class="nr-flap" src="assets/deco/noren_0.webp" alt="" style="left:0;width:28.52%">
+    <img class="nr-flap" src="assets/deco/noren_1.webp" alt="" style="left:28.52%;width:22.05%">
+    <img class="nr-flap" src="assets/deco/noren_2.webp" alt="" style="left:50.57%;width:21.48%">
+    <img class="nr-flap" src="assets/deco/noren_3.webp" alt="" style="left:72.05%;width:27.95%">
+    <span class="chime" id="chime">ピンポーン♪</span>
+  </button>
+
+  <div class="hero-row">
+    <div class="hero-card" id="heroCard">
+      <img class="hero-icon" src="assets/icon.png" alt="Ohayo Mart app icon" width="168" height="168">
+      <div class="hero-copy">
+        <p class="greet" id="greet">おはようございます · Good morning, shopkeeper!</p>
+        <h1><span data-i18n="hero.title">Ohayo Mart</span><small data-i18n="hero.sub">Cozy Konbini</small></h1>
+        <p class="lead" data-i18n="hero.lead">A little corner store at the foot of the mountain is yours now. Open the doors at dawn, stock the onigiri, ring up the regulars, and order boxes for tomorrow — one cozy day at a time.</p>
+        <div class="cta-row">
+          <span class="btn btn-store" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .4.4.6.7.4l15.9-9.2a.5.5 0 0 0 0-.8L4.7 2.4c-.3-.2-.7 0-.7.4Z"/></svg>
+            <span><small data-i18n="cta.soon">Coming soon on</small>Google Play</span>
+          </span>
+          <a class="btn btn-paper" href="#day"><span data-i18n="cta.peek">Take a peek inside</span> <i class="arrow">↓</i></a>
+        </div>
+      </div>
+      <span class="hanko hanko-hero" aria-hidden="true">開店<br>準備中</span>
+    </div>
+    <aside class="notice">
+      <p class="notice-no" data-i18n="notice.no">お知らせ · NOTICE</p>
+      <p class="notice-big" data-i18n="notice.big">Shopkeeper wanted!</p>
+      <ul>
+        <li data-i18n-html="notice.l1">Starts at <b>06:00</b> sharp</li>
+        <li data-i18n="notice.l2">Must love onigiri</li>
+        <li data-i18n="notice.l3">Cat already on staff</li>
+      </ul>
+      <p class="notice-sign" data-i18n="notice.sign">— Ohayo Mart</p>
+    </aside>
+  </div>
+</header>
+
+<!-- ───────── price-tag ticker ───────── -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<main>
+
+<!-- ───────── A DAY AT THE SHOP ───────── -->
+<section id="day" class="section pat-asanoha">
+  <div class="sec-head reveal">
+    <div class="stk-walk" aria-hidden="true">
+      <img src="assets/stickers/driver_0.webp" alt="" loading="lazy"><img src="assets/stickers/driver_1.webp" alt="" loading="lazy">
+      <span class="stk-say" data-i18n="stk.driver">Coming through!</span>
+    </div>
+    <span class="sec-jp">一日の流れ</span>
+    <h2 class="brush" data-i18n="day.h">A day at Ohayo Mart</h2>
+    <p data-i18n="day.p">From the 6 AM delivery to the last customer at night. No timers yelling at you — the shop keeps a gentle pace.</p>
+  </div>
+
+  <div class="day-list">
+    <article class="slip reveal">
+      <div class="slip-shot tape"><img src="assets/shots/stock.jpg" alt="Stocking bentos in the cooler: hold a finger on a shelf and the boxes pop in" loading="lazy"></div>
+      <img class="stk stk-slip" src="assets/stickers/owner_boxes.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="slip-body">
+        <span class="hanko hanko-sm" aria-hidden="true">済</span>
+        <p class="slip-no"><span data-i18n="slip">SLIP</span> 01 · <time>06:00</time></p>
+        <h3><span class="jp">品出し</span><span data-i18n="s1.h">Stock the shelves</span></h3>
+        <p data-i18n="s1.p">Pick a box from the stockroom, hold on a shelf and watch the rows fill up — tea in the cooler, snacks on the wooden shelf, umbrellas by the door.</p>
+      </div>
+    </article>
+
+    <article class="slip reveal">
+      <div class="slip-shot tape">
+        <img src="assets/shots/crowd.jpg" alt="6:00, the doors open and the morning queue walks in" loading="lazy">
+        <span class="say say-l"><b>いらっしゃいませ〜！</b><small data-i18n="say.welcome">Welcome in!</small></span>
+      </div>
+      <img class="stk stk-slip" src="assets/stickers/salaryman_umbrella.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="slip-body">
+        <span class="hanko hanko-sm" aria-hidden="true">客</span>
+        <p class="slip-no"><span data-i18n="slip">SLIP</span> 02 · <time>07:00</time></p>
+        <h3><span class="jp">常連さん</span><span data-i18n="s2.h">Welcome the regulars</span></h3>
+        <p data-i18n="s2.p">Salarymen grabbing a coffee, students after class, joggers, nurses, delivery riders. Everyone has a favourite basket — learn what they come back for.</p>
+      </div>
+    </article>
+
+    <article class="slip reveal">
+      <div class="slip-shot tape">
+        <img src="assets/shots/register.jpg" alt="Scanning a customer's goods at the register, a queue behind her" loading="lazy">
+        <span class="say say-r"><b>温めますか？</b><small data-i18n="say.warm">Shall I warm that up?</small></span>
+      </div>
+      <img class="stk stk-slip" src="assets/stickers/student_ic.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="slip-body">
+        <span class="hanko hanko-sm" aria-hidden="true">円</span>
+        <p class="slip-no"><span data-i18n="slip">SLIP</span> 03 · <time>12:00</time></p>
+        <h3><span class="jp">レジ</span><span data-i18n="s3.h">Ring them up</span></h3>
+        <p data-i18n="s3.p">Scan every item, take yen or a tap of the IC card, and count the change into the tray coin by coin. Add chopsticks, bag it up, and maybe earn a little tip.</p>
+      </div>
+    </article>
+
+    <article class="slip reveal">
+      <div class="slip-shot tape">
+        <img src="assets/shots/report.jpg" alt="The end-of-shift receipt: sales, tips, customers and the day's profit" loading="lazy">
+        <span class="say say-l"><b>お疲れさまでした！</b><small data-i18n="say.done">Good work today!</small></span>
+      </div>
+      <img class="stk stk-slip" src="assets/stickers/owner_milk.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="slip-body">
+        <span class="hanko hanko-sm" aria-hidden="true">締</span>
+        <p class="slip-no"><span data-i18n="slip">SLIP</span> 04 · <time>22:00</time></p>
+        <h3><span class="jp">発注</span><span data-i18n="s4.h">Close up &amp; order</span></h3>
+        <p data-i18n="s4.p">Read the day's receipt — sales, tips, happy customers — then order boxes for tomorrow's morning truck. Set up combos and discount stickers as the shop grows.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ───────── SHELVES ───────── -->
+<section id="shelves" class="section section-kraft">
+  <div class="doodle-bg doodle-goods" aria-hidden="true"></div>
+  <div class="sec-head reveal">
+    <img class="stk stk-head stk-right" src="assets/stickers/shiba_jump.webp" alt="" aria-hidden="true" loading="lazy">
+    <span class="sec-jp">本日の品ぞろえ</span>
+    <h2 class="brush" data-i18n="goods.h">50+ little goods to stock</h2>
+    <p data-i18n="goods.p">Onigiri, cup ramen, melon pan, taiyaki, canned coffee… every package wears its own hand-drawn crayon sticker. Give one a tap.</p>
+  </div>
+  <div class="shelf-unit reveal" id="shelf"></div>
+</section>
+
+<!-- ───────── SEASONS ───────── -->
+<section id="seasons" class="section">
+  <div class="doodle-bg doodle-japan-sakura" aria-hidden="true"></div>
+  <div class="sec-head reveal">
+    <img class="stk stk-head stk-left" src="assets/stickers/boy_jump.webp" alt="" aria-hidden="true" loading="lazy">
+    <span class="sec-jp">季節と天気</span>
+    <h2 class="brush" data-i18n="sea.h">Every day feels a little different</h2>
+    <p data-i18n="sea.p">Snow on the cherry trees, a sudden shower, the warm glow of the shop at night. The weather changes who walks in — and what they buy.</p>
+  </div>
+  <div class="polaroids">
+    <figure class="polaroid reveal"><div class="pol-img"><img src="assets/shots/snow.jpg" alt="Snow falling on the shop and the cherry trees, people under umbrellas" loading="lazy"></div><figcaption data-i18n="pol.1">first snow · umbrellas out ☂</figcaption><span class="hanko hanko-pol" aria-hidden="true">雪</span></figure>
+    <figure class="polaroid reveal"><div class="pol-img"><img src="assets/shots/night.jpg" alt="Night under a starry sky, the shop's lanterns and string lights glowing" loading="lazy"></div><figcaption data-i18n="pol.2">8 PM · the evening rush ☾</figcaption><span class="hanko hanko-pol" aria-hidden="true">夜</span></figure>
+    <figure class="polaroid reveal"><div class="pol-img"><img src="assets/shots/queue.jpg" alt="A queue at the register, seen from behind the counter" loading="lazy"></div><figcaption data-i18n="pol.3">lunchtime line at the register</figcaption><span class="hanko hanko-pol" aria-hidden="true">昼</span></figure>
+    <figure class="polaroid reveal"><div class="pol-img"><img src="assets/shots/checkout.jpg" alt="A sudden shower: wet customers rush in for the last umbrellas" loading="lazy"></div><figcaption data-i18n="pol.4">sudden shower · the last umbrella?! ☂</figcaption><span class="hanko hanko-pol" aria-hidden="true">雨</span></figure>
+  </div>
+</section>
+
+<!-- ───────── NEKO ───────── -->
+<section id="neko" class="section neko-sec">
+  <div class="doodle-bg doodle-japan" aria-hidden="true"></div>
+  <div class="neko-wrap">
+    <div class="neko-art reveal">
+      <span class="bubble" id="nekoBubble">にゃ～ welcome back!</span>
+      <img class="neko" id="neko" src="assets/neko.png" alt="White maneki-neko lucky cat waving its paw" width="398" height="640" loading="lazy">
+      <span class="koban" aria-hidden="true">小判</span>
+    </div>
+    <div class="neko-copy reveal">
+      <span class="sec-jp">招き猫</span>
+      <h2 class="brush" data-i18n="neko.h">The lucky cat by the register</h2>
+      <p data-i18n-html="neko.p">Every konbini needs a <em>maneki-neko</em>. Ours sits by the till, waves customers in, and keeps an eye on the new owner.</p>
+      <ul class="hub">
+        <li><img src="assets/hub_checkin.png" alt="" width="64" height="64"><div><b data-i18n="hub.1">Daily check-in</b><span data-i18n="hub.1s">Say hi every morning.</span></div></li>
+        <li><img src="assets/hub_quests.png" alt="" width="64" height="64"><div><b data-i18n="hub.2">Shopkeeper tasks</b><span data-i18n="hub.2s">Little goals for your first weeks.</span></div></li>
+        <li><img src="assets/hub_call.png" alt="" width="64" height="64"><div><b data-i18n="hub.3">Beckon customers</b><span data-i18n="hub.3s">One wave of the paw on a slow day.</span></div></li>
+      </ul>
+
+      <!-- omikuji: draw a paper fortune from the shrine box -->
+      <div class="omikuji">
+        <button class="kuji-box" id="kujiBox" type="button" aria-describedby="kujiHint">
+          <span class="kuji-stick" aria-hidden="true"></span>
+          <span class="kuji-label" aria-hidden="true">おみくじ</span>
+        </button>
+        <div class="kuji-text">
+          <p class="kuji-title"><span class="jp">今日のおみくじ</span> <span data-i18n="kuji.t">Today's fortune</span></p>
+          <p class="kuji-hint" id="kujiHint" data-i18n="kuji.hint">Shake the box to draw a fortune for your shop.</p>
+          <div class="kuji-paper" id="kujiPaper" hidden>
+            <b class="kuji-rank" id="kujiRank">大吉</b>
+            <span class="kuji-gloss" id="kujiGloss">Great luck</span>
+            <span class="kuji-msg" id="kujiMsg"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── REGULARS ───────── -->
+<section id="regulars" class="section regulars">
+  <div class="doodle-bg doodle-japan-blue" aria-hidden="true"></div>
+  <div class="sec-head reveal">
+    <span class="sec-jp">常連さんたち</span>
+    <h2 class="brush" data-i18n="reg.h">Meet the regulars</h2>
+    <p data-i18n="reg.p">Everyone who walks in has a favourite — and a mood. Keep their shelf stocked and they'll keep coming back.</p>
+  </div>
+  <ul class="reg-row">
+      <li class="reg reveal"><img src="assets/stickers/officelady_coffee.webp" alt="" loading="lazy"><span class="reg-say" data-i18n="r.1"></span></li>
+      <li class="reg reveal"><img src="assets/stickers/jogger_run.webp" alt="" loading="lazy"><span class="reg-say" data-i18n="r.2"></span></li>
+      <li class="reg reveal"><img src="assets/stickers/nurse_wave.webp" alt="" loading="lazy"><span class="reg-say" data-i18n="r.3"></span></li>
+      <li class="reg reveal"><img src="assets/stickers/college_ramen.webp" alt="" loading="lazy"><span class="reg-say" data-i18n="r.4"></span></li>
+      <li class="reg reveal"><img src="assets/stickers/worker_onigiri.webp" alt="" loading="lazy"><span class="reg-say" data-i18n="r.5"></span></li>
+      <li class="reg reveal"><img src="assets/stickers/mom_bag.webp" alt="" loading="lazy"><span class="reg-say" data-i18n="r.6"></span></li>
+  </ul>
+</section>
+
+<!-- ───────── CLOSING SIGN ───────── -->
+<section class="section closing">
+  <div class="shop-sign reveal">
+    <span class="chain chain-l"></span><span class="chain chain-r"></span>
+    <img class="stk stk-sparrow" src="assets/stickers/sparrow.webp" alt="" aria-hidden="true" loading="lazy">
+    <img class="stk stk-cat" src="assets/stickers/cat_sit.webp" alt="" aria-hidden="true" loading="lazy">
+    <img class="stk stk-owner" src="assets/stickers/owner_welcome.webp" alt="" aria-hidden="true" loading="lazy">
+    <p class="sign-jp">まもなく開店</p>
+    <h2 data-i18n="close.h">Opening soon</h2>
+    <p data-i18n="close.p">Ohayo Mart is coming to Android. No ads, no sign-in — just you, the shop, and the morning light.</p>
+    <span class="btn btn-store" aria-disabled="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .4.4.6.7.4l15.9-9.2a.5.5 0 0 0 0-.8L4.7 2.4c-.3-.2-.7 0-.7.4Z"/></svg>
+      <span><small data-i18n="cta.soon">Coming soon on</small>Google Play</span>
+    </span>
+    <button class="barcode" id="barcode" type="button" aria-label="Scan">
+      <img src="assets/barcode.png" alt="" width="190" height="40"><span class="laser"></span><span class="beep">ピッ！</span>
+    </button>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p class="bye"><span class="jp">またお越しくださいませ</span><span data-i18n="foot.bye">Please come again!</span></p>
+  <p class="links"><a href="privacy" data-i18n="foot.privacy">Privacy Policy</a> · <a href="mailto:liw140402@gmail.com" data-i18n="foot.contact">Contact</a></p>
+  <p class="copy" data-i18n="foot.copy">© 2026 ManeKoin · Ohayo Mart is an original game; every store and brand in it is fictional.</p>
+</footer>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
